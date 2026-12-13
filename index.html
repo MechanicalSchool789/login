@@ -3,63 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="بوابة تسجيل بيانات الطلاب">
-  <title>بوابة تسجيل الطلاب</title>
+  <meta name="description" content="تسجيل بنها الميكانيكية">
+  <title>تسجيل بنها الميكانيكية</title>
   <style>
-    :root { --navy:#10233f; --blue:#2563eb; --muted:#64748b; --line:#dbe3ef; }
-    * { box-sizing:border-box; }
+    :root {
+      --navy: #0f172a;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --muted: #64748b;
+      --line: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
     body {
-      margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-      font-family:Tahoma, Arial, sans-serif; color:#172033;
-      background:linear-gradient(135deg,#eaf1ff 0%,#f8fafc 55%,#e8f5ff 100%);
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background-color: #070d1f;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 60%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* لمسة شبكة هندسية خفيفة في الخلفية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
     }
     .card {
-      width:min(100%,480px); background:#fff; border:1px solid #e6ebf3;
-      border-radius:22px; padding:32px; box-shadow:0 18px 55px rgba(16,35,63,.10);
+      position: relative;
+      z-index: 1;
+      width: min(100%, 480px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(59, 130, 246, 0.22);
     }
-    .brand { text-align:center; margin-bottom:28px; }
+    .brand { text-align: center; margin-bottom: 26px; }
     .logo {
-      width:58px;height:58px;margin:0 auto 14px;border-radius:18px;
-      display:grid;place-items:center;background:#eaf1ff;color:var(--blue);font-size:28px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      font-size: 30px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45), 0 0 15px rgba(6, 182, 212, 0.4);
     }
-    h1 { margin:0 0 8px; font-size:25px; color:var(--navy); }
-    .subtitle { margin:0; color:var(--muted); font-size:14px; line-height:1.8; }
-    label { display:block; margin:18px 0 8px; font-size:14px; font-weight:700; }
-    input,select {
-      width:100%; height:48px; border:1px solid var(--line); border-radius:11px;
-      padding:0 13px; font:inherit; color:#172033; background:#fff; outline:none;
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      background: linear-gradient(90deg, #0f172a, #1d4ed8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    input:focus,select:focus { border-color:var(--blue); box-shadow:0 0 0 3px #2563eb18; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    label { display: block; margin: 18px 0 8px; font-size: 14px; font-weight: 700; color: #1e293b; }
+    input, select {
+      width: 100%;
+      height: 48px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0 14px;
+      font: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+    input:focus, select:focus {
+      background: #ffffff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 0 16px rgba(6, 182, 212, 0.2);
+    }
     button {
-      width:100%; margin-top:24px; height:50px; border:0; border-radius:12px;
-      background:var(--blue); color:white; font:700 16px Tahoma,Arial,sans-serif; cursor:pointer;
+      width: 100%;
+      margin-top: 26px;
+      height: 52px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: white;
+      font: 700 16px Tahoma, Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.55), 0 0 20px rgba(6, 182, 212, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    button:disabled { opacity:.65; cursor:wait; }
-    .notice { margin-top:18px; padding:12px 14px; border-radius:10px; background:#f1f5f9;
-      color:#475569; font-size:12px; line-height:1.8; }
-    #status { display:none; margin-top:16px; padding:12px; border-radius:10px; font-size:14px; line-height:1.7; }
-    #status.success { display:block; background:#ecfdf5; color:#047857; }
-    #status.error { display:block; background:#fef2f2; color:#b91c1c; }
-    .footer { text-align:center; color:#94a3b8; font-size:11px; margin-top:22px; }
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(37, 99, 235, 0.7), 0 0 28px rgba(6, 182, 212, 0.45);
+    }
+    button:disabled { opacity: .65; cursor: wait; }
+    #status { display: none; margin-top: 16px; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+    #status.success { display: block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    #status.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .footer { text-align: center; color: #94a3b8; font-size: 11px; margin-top: 22px; }
   </style>
 </head>
 <body>
   <main class="card">
     <header class="brand">
       <div class="logo" aria-hidden="true">🎓</div>
-      <h1>بوابة تسجيل الطلاب</h1>
+      <h1>تسجيل بنها الميكانيكية</h1>
       <p class="subtitle">يرجى إدخال بياناتك بدقة لإتمام عملية التسجيل.</p>
     </header>
 
     <form id="registrationForm">
-      <label for="fullName">اسم الطالب الثلاثي</label>
+      <label for="fullName">اسم الطالب الثلاثي (باللغة العربية)</label>
       <input id="fullName" name="fullName" type="text" autocomplete="name"
-             placeholder="مثال: أحمد محمد علي" minlength="5" maxlength="100" required>
+             placeholder="مثال: أحمد محمد علي"
+             pattern="^[\u0621-\u064A]+(\s+[\u0621-\u064A]+){2,}$"
+             title="يرجى كتابة الاسم الثلاثي باللغة العربية فقط"
+             minlength="5" maxlength="100" required>
 
       <label for="className">الفصل</label>
-	<input id="className" name="className" type="text"
-       placeholder="اكتب اسم أو رقم الفصل (مثال: 1/2 أو أولى أول)" maxlength="50" required>
+      <input id="className" name="className" type="text" dir="ltr"
+             style="text-align: right;"
+             placeholder="مثال: 2/3 أو 4/3"
+             pattern="^[1-9][0-9]?\/[1-9][0-9]?$"
+             maxlength="5"
+             title="أدخل رقم الفصل بصيغة رقم/رقم فقط مثل 2/3 أو 4/3"
+             required>
 
+      <label for="phone">رقم الهاتف</label>
+      <input id="phone" name="phone" type="tel" inputmode="text" dir="ltr"
+             style="text-align: left; letter-spacing: 1px;"
+             placeholder="010xxxxxxxx"
+             pattern="^01[0125][0-9]{8}$"
+             maxlength="11"
+             title="يجب أن يبدأ الرقم بـ 010 أو 011 أو 012 أو 015 ويتكون من 11 رقماً"
+             required>
 
       <label for="email">البريد الإلكتروني</label>
       <input id="email" name="email" type="email" autocomplete="email"
@@ -74,47 +164,77 @@
       <div id="status" role="status" aria-live="polite"></div>
     </form>
 
-
-    <div class="footer">نظام تسجيل بيانات الطلاب</div>
+    <div class="footer">نظام تسجيل بيانات الطلاب • الإصدار المحدّث</div>
   </main>
 
-  <script>
-    // ضع رابط Google Apps Script المنشور كـ Web App هنا بعد إعداده.
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVACgLzIjVYXDyOUaMtU6ZNZ00hL3jFIAWWW8hYQ66yucmG-yQJFm_LcjA5tFwp95KNg/exec";
+	<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrnrnOgMxHvyNc9GhySeWEjG3olYtIYEpSVa5ulqXGMl8_z8F5NILGYw3cuZ78vaBsPA/exec";
 
     const form = document.getElementById("registrationForm");
     const button = document.getElementById("submitButton");
     const statusBox = document.getElementById("status");
+    const fullNameInput = document.getElementById("fullName");
+    const classInput = document.getElementById("className");
+    const phoneInput = document.getElementById("phone");
+
+    // السماح بالحروف العربية والمسافات فقط في خانة الاسم ومنع أي لغة أخرى أو أرقام
+    fullNameInput.addEventListener("input", () => {
+      fullNameInput.value = fullNameInput.value.replace(/[^\u0621-\u064A\s]/g, "");
+    });
+
+    // السماح بالأرقام وعلامة / فقط في خانة الفصل
+    classInput.addEventListener("input", () => {
+      classInput.value = classInput.value
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/[^0-9/]/g, "")
+        .replace(/\/{2,}/g, "/");
+    });
+
+    // منع كتابة أي شيء غير الأرقام في خانة الهاتف
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/[^0-9]/g, "");
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       statusBox.className = "";
       statusBox.style.display = "none";
 
-
       const data = {
-        fullName: document.getElementById("fullName").value.trim().replace(/\s+/g, " "),
-        className: document.getElementById("className").value,
+        fullName: fullNameInput.value.trim().replace(/\s+/g, " "),
+        className: classInput.value.trim(),
+        phone: phoneInput.value.trim(),
         email: document.getElementById("email").value.trim(),
         portalPassword: document.getElementById("portalPassword").value
       };
 
-      if (data.fullName.split(" ").length < 3) {
-        showStatus("من فضلك اكتب الاسم الثلاثي على الأقل.", "error");
+      if (!/^[\u0621-\u064A]+(\s+[\u0621-\u064A]+){2,}$/.test(data.fullName)) {
+        showStatus("من فضلك اكتب الاسم الثلاثي باللغة العربية فقط.", "error");
+        return;
+      }
+
+      if (!/^[1-9][0-9]?\/[1-9][0-9]?$/.test(data.className)) {
+        showStatus("صيغة الفصل غير صحيحة. يجب كتابته كأرقام فقط مثل: 2/3 أو 4/3.", "error");
+        return;
+      }
+
+      if (!/^01[0125][0-9]{8}$/.test(data.phone)) {
+        showStatus("رقم الهاتف غير صحيح. يجب أن يبدأ بـ 010 أو 011 أو 012 أو 015 ويتكون من 11 رقماً.", "error");
         return;
       }
 
       button.disabled = true;
       button.textContent = "جارٍ إرسال البيانات...";
       try {
-        // no-cors avoids a browser preflight for Apps Script; Apps Script receives the POST.
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: new URLSearchParams(data).toString()
         });
-        showStatus("تم إرسال طلب التسجيل.", "success");
+        showStatus("تم إرسال طلب التسجيل بنجاح.", "success");
         form.reset();
       } catch (error) {
         showStatus("تعذر إرسال البيانات. تحقق من اتصال الإنترنت ورابط Google Apps Script.", "error");
